@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P2P Processing</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Manrope',sans-serif;
+    background:#06070d;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at 20% 20%,rgba(76,92,255,.18),transparent 35%),
+    radial-gradient(circle at 80% 30%,rgba(0,229,255,.13),transparent 35%),
+    radial-gradient(circle at 50% 100%,rgba(113,52,255,.18),transparent 40%);
+    z-index:-2;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+    linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+    background-size:60px 60px;
+    z-index:-1;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:80px 24px;
+}
+
+.hero{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.badge{
+    display:inline-block;
+    padding:10px 20px;
+    border:1px solid rgba(0,255,255,.35);
+    border-radius:999px;
+    color:#67f5ff;
+    background:rgba(255,255,255,.03);
+    backdrop-filter:blur(12px);
+    margin-bottom:28px;
+}
+
+h1{
+    font-size:58px;
+    line-height:1.05;
+    font-weight:800;
+    max-width:950px;
+    margin:auto;
+}
+
+.subtitle{
+    margin:30px auto;
+    max-width:720px;
+    font-size:22px;
+    color:#b8bfd7;
+    line-height:1.7;
+}
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin-top:35px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:700;
+    padding:18px 34px;
+    border-radius:16px;
+    transition:.3s;
+}
+
+.btn-primary{
+    color:#fff;
+    background:linear-gradient(135deg,#4c5cff,#00d9ff);
+    box-shadow:0 10px 35px rgba(0,217,255,.22);
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 18px 45px rgba(0,217,255,.35);
+}
+
+.btn-outline{
+    color:#fff;
+    border:1px solid rgba(255,255,255,.22);
+    background:rgba(255,255,255,.04);
+    backdrop-filter:blur(12px);
+}
+
+.btn-outline:hover{
+    background:rgba(255,255,255,.08);
+    border-color:#00d9ff;
+    transform:translateY(-3px);
+    box-shadow:0 0 25px rgba(0,217,255,.18);
+}
+
+@media(max-width:768px){
+
+.hero-buttons{
+    flex-direction:column;
+    align-items:center;
+}
+
+.btn{
+    width:100%;
+    max-width:320px;
+}
+
+}
+
+.about{
+    max-width:950px;
+    margin:0 auto 60px;
+    text-align:center;
+    color:#c5cadc;
+    line-height:1.9;
+    font-size:18px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:24px;
+}
+
+.card{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:24px;
+    padding:30px;
+    backdrop-filter:blur(16px);
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#00e5ff;
+    box-shadow:0 0 40px rgba(0,229,255,.18);
+}
+
+.card h3{
+    font-size:24px;
+    margin-bottom:18px;
+}
+
+.card ul{
+    list-style:none;
+}
+
+.card li{
+    margin-bottom:15px;
+    color:#ccd2e5;
+    line-height:1.6;
+}
+
+.card li::before{
+    content:"";
+    display:inline-block;
+    width:8px;
+    height:8px;
+    background:#00e5ff;
+    border-radius:50%;
+    margin-right:12px;
+}
+
+.cta{
+    margin-top:90px;
+    text-align:center;
+    padding:60px 40px;
+    border-radius:28px;
+    background:linear-gradient(145deg,rgba(76,92,255,.18),rgba(0,229,255,.08));
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.cta h2{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.cta p{
+    color:#c9d0e3;
+    font-size:20px;
+    line-height:1.8;
+    max-width:700px;
+    margin:auto auto 40px;
+}
+
+.telegram{
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    text-decoration:none;
+    color:#fff;
+    font-size:20px;
+    font-weight:700;
+    padding:18px 38px;
+    border-radius:16px;
+    background:linear-gradient(135deg,#0088cc,#00d9ff);
+    transition:.3s;
+}
+
+.telegram:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 35px rgba(0,217,255,.4);
+}
+
+.icon{
+    width:24px;
+    height:24px;
+}
+
+@media(max-width:768px){
+
+h1{
+    font-size:40px;
+}
+
+.subtitle{
+    font-size:18px;
+}
+
+.price{
+    font-size:18px;
+}
+
+.cta h2{
+    font-size:30px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="hero">
+
+<div class="badge">
+P2P Processing Platform
+</div>
+
+<h1>
+Запустите свой собственный P2P-процессинг под ключ
+</h1>
+
+<p class="subtitle">
+Идеальное решение для запуска платежного сервиса любого масштаба.
+</p>
+
+<div class="hero-buttons">
+
+    <a href="https://t.me/p2p_supporting" class="btn btn-primary">
+        Связаться с нами
+    </a>
+
+    <a href="https://t.me/p2p_supporting" class="btn btn-outline">
+        Узнать цену
+    </a>
+
+</div>
+
+</div>
+
+<div class="about">
+Готовая система для организации полноценного P2P-процессинга с многоуровневой структурой и широким функционалом. Всё, что необходимо для запуска собственного финтех-проекта — уже реализовано.
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Пользователи</h3>
+<ul>
+<li>Администратор</li>
+<li>Тимлид</li>
+<li>Саппорт</li>
+<li>Трейдер</li>
+<li>Мерчант</li>
+<li>Отдельная панель для каждой роли</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Возможности</h3>
+<ul>
+<li>Мультивалютность</li>
+<li>Управление балансами</li>
+<li>Сделки и споры</li>
+<li>Управление пользователями</li>
+<li>Работа с реквизитами</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Для мерчантов</h3>
+<ul>
+<li>Страница оплаты</li>
+<li>Различные платежные методы</li>
+<li>Интеграция через API</li>
+<li>H2H-интеграция</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Telegram</h3>
+<ul>
+<li>Бот управления аккаунтом</li>
+<li>Уведомления по сделкам</li>
+<li>Автоматизация процессов</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Мобильное приложение</h3>
+<ul>
+<li>Автоподтверждение SMS</li>
+<li>Push-уведомления</li>
+<li>Парсинг сообщений</li>
+<li>Автоматическое подтверждение оплат</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Преимущества</h3>
+<ul>
+<li>Полностью готовое решение</li>
+<li>Масштабируемость</li>
+<li>Адаптация под бренд</li>
+<li>Быстрый запуск проекта</li>
+<li>Современная архитектура</li>
+</ul>
+</div>
+
+</div>
+
+<div class="cta">
+
+<h2>
+Запустите собственную платежную платформу уже сегодня
+</h2>
+
+<p>
+Быстрый старт, безопасная инфраструктура и гибкая адаптация под задачи вашего бизнеса. Оставьте заявку — обсудим детали и подготовим решение именно под вас.
+</p>
+
+<a class="telegram" href="https://t.me/p2p_supporting">
+
+<svg class="icon" viewBox="0 0 24 24" fill="white">
+<path d="M22 2L2.9 9.3c-1.3.5-1.3 1.2-.2 1.6l4.9 1.5 1.9 6c.2.6.1.8.8.8.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.8L23 3.5C23.3 2.4 22.6 1.8 22 2z"/>
+</svg>
+
+Связаться в Telegram
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
+
